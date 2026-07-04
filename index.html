@@ -366,7 +366,7 @@ document.getElementById('e-body').addEventListener('input',e=>{const tr=e.target
   document.getElementById('e-strip').querySelector('.pill').outerHTML=`<span class="pill ${c.profit>=0?'pill-green':'pill-red'}">Profit ${rup0(c.profit)}</span>`;});
 document.getElementById('e-body').addEventListener('change',e=>{if(e.target.dataset.f==='type')renderEntry();});
 document.getElementById('e-body').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){DB.txns=DB.txns.filter(x=>x.id!==d.dataset.del);save();renderEntry();}});
-function shiftMonth(n){const[y,m]=curMonth.split('-').map(Number);const d=new Date(y,m-1+n,1);curMonth=d.toISOString().slice(0,7);renderEntry();}
+function shiftMonth(n){let[y,m]=curMonth.split('-').map(Number);let idx=(m-1)+n;y+=Math.floor(idx/12);const mm=((idx%12)+12)%12;curMonth=y+'-'+String(mm+1).padStart(2,'0');renderEntry();}
 document.getElementById('e-prev').onclick=()=>shiftMonth(-1);
 document.getElementById('e-next').onclick=()=>shiftMonth(1);
 
